@@ -1,7 +1,9 @@
 import java.util.LinkedList;
-
+//clase que representa al paciente
 public class Paciente extends Persona {
     private LinkedList<Citas> historial;
+    //se almacena las visitas medicas en el orden que se completen
+
     private int prioridad; //bono
 
     public Paciente(int id, String name) {
@@ -11,6 +13,7 @@ public class Paciente extends Persona {
 
     public void addVisita(Citas cita) {
         historial.add(cita);
+        //se anade al final del historial medico
     }
 
     public LinkedList<Citas> getHistorial() {
