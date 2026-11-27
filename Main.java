@@ -1,7 +1,15 @@
-import java.util.*;
+import java.util.*; 
+//importa herramientas para leer entradas y manejar excepciones
+
 import java.time.*;
+//importa las herramientas para trabajar con las fechas y horas
 
 public class Main {
+
+
+    //permite validar que el usuario introduzca un numero entero 
+    //permitiendo un nuevo intento cada vez que introduzca un dato 
+    // //incorrecto
     public static int leerInt(Scanner i){
         while(true){
             try{
@@ -13,6 +21,10 @@ public class Main {
             }
         }
     }
+
+
+    //convierte el texto introducido por el usuario en una fecha y
+    //repite la lectura si el formato o la fecha son invalidos
     public static LocalDate leerFecha(Scanner i){
         while(true){
             try{
@@ -23,6 +35,9 @@ public class Main {
             }
         }
     }
+
+    //convierte el texto introducido en una hora y
+    //permite corregir la entrada si la hora es invalida
     public static LocalTime leerHora(Scanner i){
         while(true){
             try{
@@ -35,9 +50,14 @@ public class Main {
     }
     public static void main(String[] args){
         Scanner i=new Scanner(System.in);
+
+        //objeto que maneja las operaciones de la oficina medica
         OficinaMedica o=new OficinaMedica();
 
+        //valor inicial que permite comenzar el ciclo del menu
         int opcion=-1;
+
+        //mantiene el programa activo
         while(opcion!=0){
             System.out.println("\n===================================");
             System.out.println("        MEDICAL OFFICE SYSTEM");
