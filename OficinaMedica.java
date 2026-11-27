@@ -293,6 +293,57 @@ public void espDr(String especialidad){
 //12. Pacientes en Espera
 
 public void showLE(){
-  
+  if(urge.isEmpty()&&esperaQueue.isEmpty()){
+    System.out.println("No patients are waiting.");
+    return;
+  }
+  System.out.println("Emergency waiting list:");
+  for(Paciente p:urge){
+    System.out.println(p);
+  }
+  System.out.println("Appointed waiting list:");
+  for(Paciente p:esperaQueue){
+    if(!urge.contains(p)){
+        System.out.println(p);
+    }
+  }
+}
+
+
+
+//13. Meds disponibles
+
+public void dispDr(){
+    if(disponibilidadDr.isEmpty()){
+        System.out.println("No doctors are available.");
+        return;
+    }
+    for(Doctor doctor:disponibilidadDr){
+        System.out.println(doctor+"-"+doctor.getEspecialidad());
+    }
+}
+
+
+
+//14. Citas del dia
+
+public void ladelDia(){
+    LocalDate hoy=LocalDate.now();
+    if(!citas.containsKey(hoy)||citas.get(hoy).isEmpty()){
+        System.out.println("No appointments for today.");
+        return;
+    }
+    ArrayList<Citas>dl=citas.get(hoy);
+    for(Citas c:dl){
+        System.out.println(c);
+    }
+}
+
+public void lasdelDiaCompleted(){
+    if(citasCompletadas.isEmpty()){
+        System.out.println("No completed appointments today.");
+        return;
+    }
+    System.out.println(citasCompletadas.peek());
 }
 }
