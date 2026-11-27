@@ -216,5 +216,83 @@ public void assignPDr(int drID){
 
 
 
+//9. Registro Medico
 
+public void registroMed(int drID){
+    Empleado empleado=empleados.get(drID);
+    if(!(empleado instanceof Doctor)){
+        System.out.println("Doctor was not found.");
+        return;
+    }
+    Doctor doctor=(Doctor)empleado;
+    Paciente paciente=visitasActivas.get(doctor);
+    if(paciente==null){
+        System.out.println("No active visit.");
+        return;
+        }
+    Citas visita=null;
+    ArrayList<Citas>hoy=citas.get(LocalDate.now());
+    if(hoy!=null){
+        for(Citas c:hoy){
+            if(c.getPaciente()==paciente&&c.getDoctor()==doctor&&!c.isComplete()){
+                visita=c;
+                break;
+            }
+        }
+    }
+    if(visita==null){
+        visita=new Citas(-1,paciente,doctor,LocalDateTime.now());
+    }
+    visita.completar();
+    paciente.addVisita(visita);
+    visitasActivas.remove(doctor);
+    checkedIn.remove(paciente);
+    disponibilidadDr.add(doctor);
+    System.out.println("Medical visit registered.");
+}
+
+
+
+
+    //10. Historial Clinico Paciente
+
+public void histMed(int id){
+    Paciente paciente=pacientes.get(id);
+    if(paciente==null){
+        System.out.println("Patient not found.");
+        return;
+    }
+    if(paciente.getHistorial().isEmpty()){
+        System.out.println("No medical history.");
+        return;
+    }
+    for(Citas c:paciente.getHistorial()){
+        System.out.println(c);
+    }
+}
+
+
+
+//11. Medico por Especialidad
+
+public void espDr(String especialidad){
+    boolean e=false;
+    for(Doctor doctor:doctores){
+        if(doctor.getEspecialidad().equalsIgnoreCase(especialidad)){
+            System.out.println(doctor);
+            e=true;
+        }
+    }
+    if(!e){
+        System.out.println("No doctors found.");
+    }
+}
+
+
+
+//12. Pacientes en Espera
+
+public void showLE(){
+  
+}
 }
