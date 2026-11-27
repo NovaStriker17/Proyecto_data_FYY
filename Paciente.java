@@ -2,6 +2,7 @@ import java.util.LinkedList;
 
 public class Paciente extends Persona {
     private LinkedList<Citas> historial;
+    private int prioridad; //bono
 
     public Paciente(int id, String name) {
         super(id, name);
@@ -14,5 +15,13 @@ public class Paciente extends Persona {
 
     public LinkedList<Citas> getHistorial() {
         return historial;
+    }
+
+//bono
+    public int getPrior(){
+        return prioridad;
+    }
+    public void setPrioridad(int prioridad){
+        this.prioridad=prioridad;
     }
 }

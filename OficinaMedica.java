@@ -13,6 +13,7 @@ public class OficinaMedica{
     private HashSet<Doctor> disponibilidadDr;
     private HashMap<Doctor,Paciente> visitasActivas;
     private Stack<Citas> citasCompletadas;
+    private PriorityQueue<Paciente> urge;
 
 public OficinaMedica(){
     doctores=new LinkedList<>();
@@ -26,13 +27,21 @@ public OficinaMedica(){
     disponibilidadDr=new HashSet<>();
     visitasActivas=new HashMap<>();
     citasCompletadas=new Stack<>();
+    urge=new PriorityQueue<>(new Comparator<Paciente>() {
+        @Override 
+        public int compare(Paciente a,Paciente b){
+            return b.getPrior()-a.getPrior();
+        }
+    });
     }
 
 
- // 1. Registrar Paciente
+ // 1. Registrar Paciente Nuevo
+
+
 
  public void registrarPaciente(int id, String name){
-    if(pacientes.containsKey(id)){
+    if(pacientes.containsKey(id)){ //verifica si el paciente ya esta registrado
         System.out.println("Patient exists.");
         return;
     }
@@ -40,11 +49,13 @@ public OficinaMedica(){
     System.out.println("Patient registered successfully.");
  }
 
- // 2. Registrar Empleado
+
+
+ // 2. Registrar Empleado Nuevo
 
  public void registrarEmpleado(Empleado empleado){
-    if(empleados.containsKey(empleado.getID())){
-        System.out.println("Employee exists.");
+    if(empleados.containsKey(empleado.getID())){ //verifica si el empleado ya esta registrado
+        System.out.println("Employee exists."); 
         return;
     }
     empleados.put(empleado.getID(),empleado);
@@ -61,6 +72,8 @@ public OficinaMedica(){
     }
     System.out.println("Employee registered.");
  }
+
+
 
  // 3. Sacar una Cita
 
@@ -79,7 +92,7 @@ public OficinaMedica(){
                 System.out.println("This person is already appointed.");
                 return;
             }
-            if(c.getDia().equals(date)&&c.getDoctor()==doctor||c.getPaciente()==paciente){
+            if(c.getDia().equals(date)&&(c.getDoctor()==doctor||c.getPaciente()==paciente)){ //considera conflictos cuando coinciden fecha y hora, doctor o el pacientew
                 System.out.println("Unavailable: conflict in time.");
                 return;
                 //evita doble calendarizacion
@@ -97,4 +110,109 @@ public OficinaMedica(){
     //se coordina la cita al ponerle fecha
     System.out.println("Appointment scheduled.");
  }
+
+
+
+ // 4. Cancelar cita
+
+public void cancelCita(int id){
+    for(ArrayList<Citas> fila:citas.values()){
+        Iterator<Citas>it=fila.iterator();
+        while(it.hasNext()){
+            Citas c=it.next();
+            if(c.getID()==id&& !c.isComplete()){
+                it.remove();
+                System.out.println("Appointment cancelled.");
+                return;
+            }
+        }
+    }
+    System.out.println("Appointment not found.");
+}
+
+
+
+//5. CheckIn
+
+public void checkInP(int id){
+    Paciente paciente=pacientes.get(id);
+    if(paciente==null){
+        System.out.println("Patient not found.");
+        return;
+    }
+    if(checkedIn.contains(paciente)){
+        System.out.println("Already checked in.");
+        return; //evita tener check ins repetidos
+    }
+    checkedIn.add(paciente);
+    System.out.println("Checked in completed.");
+}
+
+
+
+
+//6. lista de espera
+
+public void listaEsperaQueue(int id){
+    Paciente paciente=pacientes.get(id);
+    if(paciente==null||!checkedIn.contains(paciente)){
+        System.out.println("Please check in first.");
+        return;
+    }
+    esperaQueue.offer(paciente);
+    System.out.println("Added to waiting list.");
+}
+
+
+
+//7. URGENCIA!!! (bono)
+
+public void registrarUrge(int id,int prioridad){
+    Paciente p=pacientes.get(id);
+    if(p==null){
+        System.out.println("Patient not found.");
+        return;
+    }
+    if(urge.contains(p)){
+        System.out.println("Already registered in urgent waiting list.");
+        return; //evita que se registre un paciente en urgencias mas de una vez
+    }
+    p.setPrioridad(prioridad);
+    urge.add(p);
+    System.out.println("Added to urgent waiting list.");
+}
+public Paciente atendUrge(){ //atenderlos
+    return urge.poll();
+}
+
+
+// 8. Asignar paciente a un Dr.
+
+public void assignPDr(int drID){
+    Empleado empleado=empleados.get(drID);
+    if(!(empleado instanceof Doctor)||!disponibilidadDr.contains(empleado)){
+        System.out.println("Doctor not available.");
+        return;
+    }
+    Doctor doctor=(Doctor)empleado;
+    Paciente paciente;
+    if(!urge.isEmpty()){
+        paciente=atendUrge();
+        esperaQueue.remove(paciente);
+    }
+    else{
+        paciente=esperaQueue.poll();
+    }
+    if(paciente==null){
+        System.out.println("No patients waiting.");
+        return;
+    }
+    visitasActivas.put(doctor, paciente);
+    disponibilidadDr.remove(doctor);
+    System.out.println("Patient assigned to doctor.");
+}
+
+
+
+
 }
