@@ -87,10 +87,30 @@ public class Main {
                     break;
                 }
                 case 3:{
-
+                    System.out.println("Enter appointment ID: ");
+                    int id=i.nextInt();
+                    System.out.println("Enter patient ID: ");
+                    int pID=i.nextInt();
+                    System.out.println("Enter doctor ID: ");
+                    int drID=i.nextInt();
+                    i.nextLine();
+                    System.out.println("Enter date (YYYY-MM-DD): ");
+                    LocalDate dia=LocalDate.parse(i.nextLine());
+                    System.out.println("Enter time (HH:MM): ");
+                    LocalTime hora=LocalTime.parse(i.nextLine());
+                    LocalDateTime date=LocalDateTime.of(dia,hora);
+                    o.sacarCitas(id, pID, drID, date);
+                    break;
+                }
+                case 4:{
+                    System.out.println("Enter appointment ID: ");
+                    int id=i.nextInt();
+                    o.cancelCita(id);
+                    break;
                 }
             }
 
         }
     }
 }
+
