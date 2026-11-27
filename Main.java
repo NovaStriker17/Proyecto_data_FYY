@@ -204,7 +204,10 @@ public class Main {
                     break;
                 }
                 case 14:{
+                    System.out.println("Today's appointments: ");
                     o.ladelDia();
+                    System.out.println("\nMost recent completed visit:");
+                    o.lasdelDiaCompleted();
                     break;
                 }
                 case 0:{

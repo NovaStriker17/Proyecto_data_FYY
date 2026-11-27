@@ -29,9 +29,13 @@ public class Citas {
 
     @Override
     public String toString() {
+        String estado;
+        if(completada){estado="Completed";}
+        else{estado="Pending";}
+
         return id + " | " + paciente.getName()
                 + " | " + doctor.getName()
-                + " | " + dia;
+                + " | " + dia+" | "+estado;
     }
 }
 

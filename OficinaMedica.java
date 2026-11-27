@@ -30,7 +30,7 @@ public OficinaMedica(){
     urge=new PriorityQueue<>(new Comparator<Paciente>() {
         @Override 
         public int compare(Paciente a,Paciente b){
-            return b.getPrior()-a.getPrior();
+            return Integer.compare(b.getPrior(),a.getPrior());
         }
     });
     }
@@ -39,6 +39,10 @@ public OficinaMedica(){
  // 1. Registrar Paciente Nuevo
 
  public void registrarPaciente(Paciente paciente){
+    if(paciente.getID()<=0||paciente.getName().isBlank()){
+        System.out.println("Invalid patient information.");
+        return;
+    }
     if(pacientes.containsKey(paciente.getID())){ //verifica si el paciente ya esta registrado
         System.out.println("Patient exists.");
         return;
@@ -52,11 +56,14 @@ public OficinaMedica(){
  // 2. Registrar Empleado Nuevo
 
  public void registrarEmpleado(Empleado empleado){
+    if(empleado.getID()<=0||empleado.getName().isBlank()){
+        System.out.println("Invalid employee information.");
+        return;
+    }
     if(empleados.containsKey(empleado.getID())){ //verifica si el empleado ya esta registrado
         System.out.println("Employee exists."); 
         return;
     }
-    empleados.put(empleado.getID(),empleado);
     if(empleado instanceof Doctor){
         Doctor doctor=(Doctor) empleado;
         doctores.add(doctor);
@@ -70,7 +77,9 @@ public OficinaMedica(){
     }
     else{
         System.out.println("Invalid employee type.");
+        return;
     }
+    empleados.put(empleado.getID(),empleado);
     System.out.println("Employee registered.");
  }
 
@@ -80,6 +89,14 @@ public OficinaMedica(){
  // 3. Sacar una Cita
 
  public void sacarCitas(int id, int pID,int drID, LocalDateTime date){
+    if(id<=0){
+        System.out.println("Invalid appointment ID:");
+        return;
+    }
+    if(date.isBefore(LocalDateTime.now())){
+        System.out.println("Error: that time is in the past!");
+        return;
+    }
     Paciente paciente=pacientes.get(pID);
     Empleado empleado=empleados.get(drID);
     if(paciente==null||!(empleado instanceof Doctor)){
@@ -91,7 +108,7 @@ public OficinaMedica(){
     for(ArrayList<Citas> fila:citas.values()){
         for(Citas c:fila){
             if(c.getID()==id){
-                System.out.println("This person is already appointed.");
+                System.out.println("Appointment ID already exists.");
                 return;
             }
             if(c.getDia().equals(date)&&(c.getDoctor()==doctor||c.getPaciente()==paciente)){ //considera conflictos cuando coinciden fecha y hora, doctor o el pacientew
@@ -161,6 +178,10 @@ public void listaEsperaQueue(int id){
         System.out.println("Please check in first.");
         return;
     }
+    if(esperaQueue.contains(paciente)||urge.contains(paciente)||visitasActivas.containsValue(paciente)){
+        System.out.println("Patient already waiting or being attended.");
+        return;
+    }
     esperaQueue.offer(paciente);
     System.out.println("Added to waiting list.");
 }
@@ -175,10 +196,15 @@ public void registrarUrge(int id,int prioridad){
         System.out.println("Patient not found.");
         return;
     }
-    if(urge.contains(p)){
-        System.out.println("Already registered in urgent waiting list.");
+    if(urge.contains(p)||visitasActivas.containsValue(p)){
+        System.out.println("Patient already registered in urgent waiting list or it's being attended.");
         return; //evita que se registre un paciente en urgencias mas de una vez
     }
+    if(prioridad<=0){
+        System.out.println("Invalid priority.");
+        return;
+    }
+    esperaQueue.remove(p);
     p.setPrioridad(prioridad);
     urge.add(p);
     System.out.println("Added to urgent waiting list.");
@@ -211,7 +237,8 @@ public void assignPDr(int drID){
     }
     visitasActivas.put(doctor, paciente);
     disponibilidadDr.remove(doctor);
-    System.out.println("Patient assigned to doctor.");
+    doctor.addPaciente(paciente);
+    System.out.println(paciente.getName()+" assigned to Dr. "+doctor.getName());
 }
 
 
@@ -245,10 +272,11 @@ public void registroMed(int drID){
     }
     visita.completar();
     paciente.addVisita(visita);
+    citasCompletadas.push(visita);
     visitasActivas.remove(doctor);
     checkedIn.remove(paciente);
     disponibilidadDr.add(doctor);
-    System.out.println("Medical visit registered.");
+    System.out.println("Medical visit registered for "+paciente.getName());
 }
 
 
@@ -298,8 +326,10 @@ public void showLE(){
     return;
   }
   System.out.println("Emergency waiting list:");
-  for(Paciente p:urge){
-    System.out.println(p);
+  PriorityQueue<Paciente>copia=new PriorityQueue<>(urge);
+  while(!copia.isEmpty()){
+    Paciente p=copia.poll();
+    System.out.println(p+" | Priority: "+p.getPrior());
   }
   System.out.println("Appointed waiting list:");
   for(Paciente p:esperaQueue){
@@ -334,6 +364,12 @@ public void ladelDia(){
         return;
     }
     ArrayList<Citas>dl=citas.get(hoy);
+    dl.sort(new Comparator<Citas>(){
+        @Override 
+        public int compare(Citas a,Citas b){
+            return a.getDia().compareTo(b.getDia());
+        }
+    });
     for(Citas c:dl){
         System.out.println(c);
     }
