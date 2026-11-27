@@ -38,14 +38,12 @@ public OficinaMedica(){
 
  // 1. Registrar Paciente Nuevo
 
-
-
- public void registrarPaciente(int id, String name){
-    if(pacientes.containsKey(id)){ //verifica si el paciente ya esta registrado
+ public void registrarPaciente(Paciente paciente){
+    if(pacientes.containsKey(paciente.getID())){ //verifica si el paciente ya esta registrado
         System.out.println("Patient exists.");
         return;
     }
-    pacientes.put(id, new Paciente(id, name));
+    pacientes.put(paciente.getID(),paciente);
     System.out.println("Patient registered successfully.");
  }
 
@@ -70,8 +68,12 @@ public OficinaMedica(){
     else if(empleado instanceof Secre){
         secres.add((Secre)empleado);
     }
+    else{
+        System.out.println("Invalid employee type.");
+    }
     System.out.println("Employee registered.");
  }
+
 
 
 
