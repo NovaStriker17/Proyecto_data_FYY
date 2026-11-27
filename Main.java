@@ -108,9 +108,87 @@ public class Main {
                     o.cancelCita(id);
                     break;
                 }
+                case 5:{
+                    System.out.println("Enter patient ID: ");
+                    int id=i.nextInt();
+                    o.checkInP(id);
+                    break;
+                }
+                case 6:{
+                    System.out.println("Enter patient ID: ");
+                    int id=i.nextInt();
+                    o.listaEsperaQueue(id);
+                    break;
+                }
+                case 7:{
+                    System.out.println("Enter patient ID: ");
+                    int id=i.nextInt();
+                    System.out.println("Enter emergency priority: ");
+                    int prioridad=i.nextInt();
+                    o.registrarUrge(id, prioridad);
+                    break;
+                }
+                case 8:{
+                    System.out.println("Enter doctor ID: ");
+                    int id=i.nextInt();
+                    o.assignPDr(id);
+                    break;
+                }
+                case 9:{
+                    System.out.println("Enter doctor ID: ");
+                    int drID=i.nextInt();
+                    o.registroMed(drID);
+                    break;
+                }
+                case 10:{
+                    System.out.println("Enter patient ID: ");
+                    int id=i.nextInt();
+                    o.histMed(id);
+                    break;
+                }
+                case 11:{
+                    System.out.println("1. General Ophthalmology");
+                    System.out.println("2. Pediatric Ophthalmology");
+                    System.out.println("3. Neuro-ophthalmology");
+                    System.out.println("4. Retinologist");
+                    System.out.println("Select specialty: ");
+                    int type=i.nextInt();
+                    String especialidad;
+                    if(type==1){especialidad="General Ophthalmology";}
+                    else if(type==2){especialidad="Pediatric Ophthalmology";}
+                    else if(type==3){especialidad="Neuro-ophthalmology";}
+                    else if(type==4){especialidad="Retinologist";}
+                    else{System.out.println("Invalid answer: ");
+                        break;
+                    }
+                    o.espDr(especialidad);
+                    break;
+                }
+                case 12:{
+                    o.showLE();
+                    break;
+                }
+                case 13:{
+                    o.dispDr();
+                    break;
+                }
+                case 14:{
+                    o.ladelDia();
+                    break;
+                }
+                case 0:{
+                    System.out.println("Exiting Medical Office System.");
+                    break;
+                }
+                default:{
+                    System.out.println("Invalid option.");
+                    break;
+                }
+
             }
 
         }
+        i.close();
     }
 }
 
