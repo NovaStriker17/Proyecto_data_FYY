@@ -2,6 +2,37 @@ import java.util.*;
 import java.time.*;
 
 public class Main {
+    public static int leerInt(Scanner i){
+        while(true){
+            try{
+                return i.nextInt();
+            }
+            catch(InputMismatchException e){
+                System.out.println("Invalid input. Try again: ");
+                i.nextLine();
+            }
+        }
+    }
+    public static LocalDate leerFecha(Scanner i){
+        while(true){
+            try{
+                return LocalDate.parse(i.nextLine());
+            }
+            catch(DateTimeException e){
+                System.out.println("Invalid date. Try again (YYYY-MM-DD): ");
+            }
+        }
+    }
+    public static LocalTime leerHora(Scanner i){
+        while(true){
+            try{
+                return LocalTime.parse(i.nextLine());
+            }
+            catch(DateTimeException e){
+                System.out.println("Invalid time. Try again (HH:MM): ");
+            }
+        }
+    }
     public static void main(String[] args){
         Scanner i=new Scanner(System.in);
         OficinaMedica o=new OficinaMedica();
@@ -38,13 +69,13 @@ public class Main {
             System.out.println("======================================");
 
             System.out.println("Select an option: ");
-            opcion=i.nextInt();
+            opcion=leerInt(i);
             i.nextLine();
 
             switch(opcion){
                 case 1:{
                     System.out.println("Enter patient ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     i.nextLine();
                     System.out.println("Enter patient name: ");
                     String name=i.nextLine();
@@ -53,7 +84,7 @@ public class Main {
                 }
                 case 2:{
                     System.out.println("Enter employee ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     i.nextLine();
                     System.out.println("Enter employee name: ");
                     String name=i.nextLine();
@@ -61,7 +92,7 @@ public class Main {
                     System.out.println("2. Nurse");
                     System.out.println("3. Secretary");
                     System.out.println("Select employee type: ");
-                    int tipo=i.nextInt();
+                    int tipo=leerInt(i);
                     i.nextLine();
                     if(tipo==1){
                         System.out.println("1. General Ophthalmology");
@@ -69,7 +100,7 @@ public class Main {
                         System.out.println("3. Neuro-ophthalmology");
                         System.out.println("4. Retinologist");
                         System.out.println("Select specialty: ");
-                        int type=i.nextInt();
+                        int type=leerInt(i);
                         i.nextLine();
                         String especialidad;
                         if(type==1){especialidad="General Ophthalmology";}
@@ -88,61 +119,61 @@ public class Main {
                 }
                 case 3:{
                     System.out.println("Enter appointment ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     System.out.println("Enter patient ID: ");
-                    int pID=i.nextInt();
+                    int pID=leerInt(i);
                     System.out.println("Enter doctor ID: ");
-                    int drID=i.nextInt();
+                    int drID=leerInt(i);
                     i.nextLine();
                     System.out.println("Enter date (YYYY-MM-DD): ");
-                    LocalDate dia=LocalDate.parse(i.nextLine());
+                    LocalDate dia=leerFecha(i);
                     System.out.println("Enter time (HH:MM): ");
-                    LocalTime hora=LocalTime.parse(i.nextLine());
+                    LocalTime hora=leerHora(i);
                     LocalDateTime date=LocalDateTime.of(dia,hora);
                     o.sacarCitas(id, pID, drID, date);
                     break;
                 }
                 case 4:{
                     System.out.println("Enter appointment ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     o.cancelCita(id);
                     break;
                 }
                 case 5:{
                     System.out.println("Enter patient ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     o.checkInP(id);
                     break;
                 }
                 case 6:{
                     System.out.println("Enter patient ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     o.listaEsperaQueue(id);
                     break;
                 }
                 case 7:{
                     System.out.println("Enter patient ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     System.out.println("Enter emergency priority: ");
-                    int prioridad=i.nextInt();
+                    int prioridad=leerInt(i);
                     o.registrarUrge(id, prioridad);
                     break;
                 }
                 case 8:{
                     System.out.println("Enter doctor ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     o.assignPDr(id);
                     break;
                 }
                 case 9:{
                     System.out.println("Enter doctor ID: ");
-                    int drID=i.nextInt();
+                    int drID=leerInt(i);
                     o.registroMed(drID);
                     break;
                 }
                 case 10:{
                     System.out.println("Enter patient ID: ");
-                    int id=i.nextInt();
+                    int id=leerInt(i);
                     o.histMed(id);
                     break;
                 }
@@ -152,7 +183,7 @@ public class Main {
                     System.out.println("3. Neuro-ophthalmology");
                     System.out.println("4. Retinologist");
                     System.out.println("Select specialty: ");
-                    int type=i.nextInt();
+                    int type=leerInt(i);
                     String especialidad;
                     if(type==1){especialidad="General Ophthalmology";}
                     else if(type==2){especialidad="Pediatric Ophthalmology";}
