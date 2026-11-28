@@ -1,7 +1,5 @@
-import java.util.*; 
-//importa herramientas para leer entradas y manejar excepciones
-
 import java.time.*;
+import java.util.*;
 //importa las herramientas para trabajar con las fechas y horas
 
 public class Main {
@@ -84,6 +82,7 @@ public class Main {
             System.out.println("12. Waiting patients");
             System.out.println("13. Available doctors");
             System.out.println("14. Today's appointments");
+            System.out.println("15. Manage registered records");
 
             System.out.println("\n0. Exit");
             System.out.println("======================================");
@@ -230,6 +229,77 @@ public class Main {
                     o.lasdelDiaCompleted();
                     break;
                 }
+                case 15:{
+                    int seleccion=-1;
+                    while(seleccion!=0){
+                        System.out.println("\n===================================");
+                        System.out.println("      MANAGE REGISTERED RECORDS");
+                        System.out.println("=====================================");
+                        o.showRegi();
+                        System.out.println("\n1. Edir patient name");
+                        System.out.println("2. Edit employee name");
+                        System.out.println("3. Edit doctor specialty");
+                        System.out.println("4. Remove patient");
+                        System.out.println("5. Remove employee");
+                        System.out.println("0. Return to main menu");
+                        System.out.println("\nSelect an option: ");
+                        seleccion=leerInt(i);
+                        i.nextLine();
+                        switch(seleccion){
+                            case 1:{
+                                System.out.println("Enter patient ID: ");
+                                int id=leerInt(i);
+                                i.nextLine();
+                                System.out.println("Enter new name: ");
+                                String name=i.nextLine();
+                                o.editP(id, name);
+                                break;
+                            }
+                            case 2:{
+                                System.out.println("Enter employee ID: ");
+                                int id=leerInt(i);
+                                i.nextLine();
+                                System.out.println("Enter new name: ");
+                                String name=i.nextLine();
+                                o.editEmp(id, name);
+                                break;
+                            }
+                            case 3:{
+                                System.out.println("Enter doctor ID: ");
+                                int id=leerInt(i);
+                                System.out.println("1. General Ophthalmology");
+                                System.out.println("2. Pediatric Ophthalmology");
+                                System.out.println("3. Neuro-ophthalmology");
+                                System.out.println("4. Retinologist");
+                                System.out.println("Select ne specialty: ");
+                                int type=leerInt(i);
+                                String especialidad;
+                                if(type==1){especialidad="General Ophthalmology";}
+                                else if(type==2){especialidad="Pediatric Ophthalmology";}
+                                else if(type==3){especialidad="Neuro-ophthalmology";}
+                                else if(type==4){especialidad="Retinologist";}
+                                else{System.out.println("Invalid option.");
+                                    break;
+                                }
+                                o.editEspDr(id, especialidad);
+                                break;
+                            }
+                            case 4:{
+                                System.out.println("Enter patient ID: ");
+                                int id=leerInt(i);
+                                o.elimP(id);
+                                break;
+                            }
+                            case 5:{
+                                System.out.println("Enter employee ID: ");
+                                int id=leerInt(i);
+                                o.elimEmp(id);
+                                break;
+                            }
+                        }
+                    }
+                }
+
                 case 0:{
                     System.out.println("Exiting Medical Office System.");
                     break;

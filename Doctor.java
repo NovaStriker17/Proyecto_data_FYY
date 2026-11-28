@@ -14,6 +14,10 @@ public class Doctor extends Empleado {
 
     public String getEspecialidad() { return especialidad; }
 
+    public void setEspecialidad(String especialidad) {
+        this.especialidad = especialidad;
+    }
+
     public void addPaciente(Paciente paciente) {
         pacientes.add(paciente);
     }

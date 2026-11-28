@@ -467,4 +467,142 @@ public void lasdelDiaCompleted(){
     System.out.println(citasCompletadas.peek());
     //devuelve el elemento en la cima del Stack sin eliminarlo
 }
+
+//cosita extra
+
+
+//enseñar pacientes
+public void showP() {
+    System.out.println("\nREGISTERED PATIENTS");
+    System.out.println("Total patients: " + pacientes.size());
+    for (Paciente p:pacientes.values()){
+        System.err.println(p);
+    }
+}
+
+//enseñar pacientes
+public void showEmp(){
+    System.out.println("\nREGISTERED EMPLOYEES");
+    System.out.println("Total employees: "+empleados.size());
+
+    for(Empleado e:empleados.values()){
+        if (e instanceof Doctor){
+            Doctor d=(Doctor)e;
+            System.out.println(d+" | Doctor | "+d.getEspecialidad());
+        }
+        else if(e instanceof Nurse){
+            System.out.println(e+" | Nurse");
+        }
+        else if(e instanceof Secre){
+            System.out.println(e+" | Secretary");
+        }
+    }
+}
+
+//editar pacientes
+public void editP(int id,String name){
+    Paciente p=pacientes.get(id);
+    if(p==null){
+        System.out.println("Patient not found.");
+        return;
+    }
+    if(name.isBlank()){
+        System.out.println("Invalid name.");
+        return;
+    }
+    p.setName(name);
+    System.out.println("Patient updated succesfully.");
+}
+
+//editar empleados
+public void editEmp(int id, String name){
+    Empleado e=empleados.get(id);
+    if(e==null){
+        System.out.println("Employee not foun.");
+            return;
+    }
+    if(name.isBlank()){
+        System.out.println("Invalid name.");
+        return;
+    }
+    e.setName(name);
+    System.out.println("Employee updated succesfully.");
+}
+
+//editar especialidad doctor
+
+public void editEspDr(int id, String especialidad){
+    Empleado e=empleados.get(id);
+    if(!(e instanceof Doctor)){
+        System.out.println("Doctor not found.");
+        return;
+    }
+    Doctor d=(Doctor)e;
+    d.setEspecialidad(especialidad);
+    System.out.println("Specialty updated sucessfully.");
+}
+
+//eliminar paciente
+
+public void elimP(int id){
+    Paciente p=pacientes.get(id);
+    if(p==null){
+        System.out.println("Patient not found.");
+        return;
+    }
+    if(visitasActivas.containsValue(p)){
+        System.out.println("Patient is being attended.");
+        return;
+    }
+    esperaQueue.remove(p);
+    urge.remove(p);
+    checkedIn.remove(p);
+
+    for(ArrayList<Citas>f:citas.values()){
+        f.removeIf(c->c.getPaciente()==p&&!c.isComplete());
+    }
+    pacientes.remove(id);
+    System.out.println("Patient removed successfully.");
+}
+
+//eliminar empleado
+
+public void elimEmp(int id){
+    Empleado e=empleados.get(id);
+
+    if(e==null){
+        System.out.println("Employee not found.");
+        return;
+    }
+    if(e instanceof Doctor){
+        Doctor d=(Doctor)e;
+
+
+        if(visitasActivas.containsKey(d)){
+        System.out.println("Doctor is busy.");
+        return;
+        } 
+
+        for(ArrayList<Citas>f:citas.values()){
+        f.removeIf(c->c.getDoctor()==d&&!c.isComplete());   
+    }
+    doctores.remove(d);
+    disponibilidadDr.remove(d);
+    }
+    else if(e instanceof Nurse){
+        nurses.remove(e);
+    }
+    else if(e instanceof Secre){
+        secres.remove(e);
+    }
+    empleados.remove(id);
+    System.out.println("Employee removed successfully.");    
+}
+
+//mostrar todos los registros
+
+public void showRegi(){
+    showP();
+    showEmp();
+}
 }
