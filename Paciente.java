@@ -5,6 +5,7 @@ public class Paciente extends Persona {
     //se almacena las visitas medicas en el orden que se completen
 
     private int prioridad; //bono
+    private long llegada; // el orden de llegada
 
     public Paciente(int id, String name) {
         super(id, name);
@@ -26,5 +27,11 @@ public class Paciente extends Persona {
     }
     public void setPrioridad(int prioridad){
         this.prioridad=prioridad;
+    }
+    public long getLlegada(){
+        return llegada;
+    }
+    public void setLlegada(long llegada){
+        this.llegada = llegada;
     }
 }

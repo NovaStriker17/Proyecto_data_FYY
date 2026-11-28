@@ -29,6 +29,7 @@ public class OficinaMedica{
     //Stack almacena las visitas en orden LIFO
 
     private PriorityQueue<Paciente> urge;
+    private long contadorLlegada;
 
 public OficinaMedica(){
     doctores=new LinkedList<>();
@@ -49,7 +50,9 @@ public OficinaMedica(){
     urge=new PriorityQueue<>(new Comparator<Paciente>() {
         @Override 
         public int compare(Paciente a,Paciente b){
-            return Integer.compare(b.getPrior(),a.getPrior());
+            int c=Integer.compare(b.getPrior(),a.getPrior());
+            if(c!=0){return c;}
+            return Long.compare(a.getLlegada(),b.getLlegada());
         }
     });
     }
@@ -256,12 +259,13 @@ public void registrarUrge(int id,int prioridad){
     }
 
     //verifica que la prioridad sea (+) ya que == urgencias
-    if(prioridad<=0){
-        System.out.println("Invalid priority.");
+    if(prioridad < 1 || prioridad > 5){
+        System.out.println("Invalid priority. Use a scale from 1 to 5.");
         return;
     }
     esperaQueue.remove(p);
     p.setPrioridad(prioridad);
+    p.setLlegada(contadorLlegada++);
     urge.add(p);
     System.out.println("Added to urgent waiting list.");
 }
@@ -476,7 +480,7 @@ public void showP() {
     System.out.println("\nREGISTERED PATIENTS");
     System.out.println("Total patients: " + pacientes.size());
     for (Paciente p:pacientes.values()){
-        System.err.println(p);
+        System.out.println(p);
     }
 }
 
@@ -511,14 +515,14 @@ public void editP(int id,String name){
         return;
     }
     p.setName(name);
-    System.out.println("Patient updated succesfully.");
+    System.out.println("Patient updated successfully.");
 }
 
 //editar empleados
 public void editEmp(int id, String name){
     Empleado e=empleados.get(id);
     if(e==null){
-        System.out.println("Employee not foun.");
+        System.out.println("Employee not found.");
             return;
     }
     if(name.isBlank()){
@@ -526,7 +530,7 @@ public void editEmp(int id, String name){
         return;
     }
     e.setName(name);
-    System.out.println("Employee updated succesfully.");
+    System.out.println("Employee updated successfully.");
 }
 
 //editar especialidad doctor
@@ -539,7 +543,7 @@ public void editEspDr(int id, String especialidad){
     }
     Doctor d=(Doctor)e;
     d.setEspecialidad(especialidad);
-    System.out.println("Specialty updated sucessfully.");
+    System.out.println("Specialty updated successfully.");
 }
 
 //eliminar paciente

@@ -236,7 +236,7 @@ public class Main {
                         System.out.println("      MANAGE REGISTERED RECORDS");
                         System.out.println("=====================================");
                         o.showRegi();
-                        System.out.println("\n1. Edir patient name");
+                        System.out.println("\n1. Edit patient name");
                         System.out.println("2. Edit employee name");
                         System.out.println("3. Edit doctor specialty");
                         System.out.println("4. Remove patient");
@@ -271,7 +271,7 @@ public class Main {
                                 System.out.println("2. Pediatric Ophthalmology");
                                 System.out.println("3. Neuro-ophthalmology");
                                 System.out.println("4. Retinologist");
-                                System.out.println("Select ne specialty: ");
+                                System.out.println("Select new specialty: ");
                                 int type=leerInt(i);
                                 String especialidad;
                                 if(type==1){especialidad="General Ophthalmology";}
@@ -298,6 +298,7 @@ public class Main {
                             }
                         }
                     }
+                    break;
                 }
 
                 case 0:{
